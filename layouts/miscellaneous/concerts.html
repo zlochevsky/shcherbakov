@@ -128,7 +128,7 @@
 	{{- if $event.is_home }}{{ $home = "1" }}{{ end -}}
 	{{- $program := "0" -}}
 	{{- if gt (len $eventPerfs) 0 }}{{ $program = "1" }}{{ end -}}
-	{{- /* Снимки события — поле photos (файлы Directus, порядок — num); первый — обложка (docs/photos-plan.md) */ -}}
+	{{- /* Фотографии события — поле photos (файлы Directus, порядок — num); первая — обложка (CONTRIBUTING.ru.md, «Фотографии: обложка») */ -}}
 	{{- $photos := slice -}}
 	{{- range sort ($event.photos | default slice) "num" -}}
 		{{- with .directus_files_id }}{{ $photos = $photos | append . }}{{ end -}}
@@ -181,7 +181,7 @@
 			{{- else }}{{ if and (eq $duet "1") (not $perf.with_mls) }} <span class="perf-solo">соло</span>{{ end }}{{ end }}{{ if .is_premiere }} <span class="tag">премьера</span>{{ end }}</li>
 			{{- end -}}
 		{{- end -}}</ol>
-		{{- /* Снимки концерта: $items — все снимки для галереи (src, w, h, cap), обложка — первый снимок.
+		{{- /* Фото концерта: $items — все фотографии для галереи (src, w, h, cap), обложка — первая фотография.
 		       Из Directus — копии по пресетам (docs/directus.md, «Файлы и пресеты»), Hugo скачивает их при сборке
 		       (или берёт из кэша assets/dx-photos/, партиал dx-photo.html) в photos/<id события>/<id файла>-cover.jpg (concert-cover, вписан в 648×864, выводится в рамку 324)
 		       и …-gallery.jpg (gallery, до 2000). Подпись (cap) — название файла Directus, если оно словесное,
@@ -201,13 +201,13 @@
 			{{- end -}}
 			{{- with partial "dx-photo.html" (dict "file" $f "preset" "gallery" "event" $event.id) }}{{ with resources.Copy (printf $out "gallery") . }}{{ $items = $items | append (dict "src" .RelPermalink "w" .Width "h" .Height "cap" $cap "credit" $credit) }}{{ end }}{{ end -}}
 		{{- end -}}
-		{{- /* Обложка — кнопка галереи (просмотр поверх страницы, скрипт внизу), если снимков несколько или единственный
-		       шире 500 точек; иначе — просто картинка. Значок «⧉ N» — число снимков (docs/photos-plan.md) */ -}}
+		{{- /* Обложка — кнопка галереи (просмотр поверх страницы, скрипт внизу), если фотографий несколько или единственная
+		       шире 500 точек; иначе — просто картинка. Значок «⧉ N» — число фотографий */ -}}
 		{{- with $coverSrc }}
 			{{- $n := len $items -}}
 			{{- $opens := or (gt $n 1) (and (eq $n 1) (gt (index $items 0).w 500)) -}}
 			<figure class="concert-photo">
-			{{- if $opens }}<button type="button" class="cover" data-gallery="{{ $items | jsonify }}" aria-label="Открыть все снимки концерта ({{ $n }})">{{ else }}<span class="cover">{{ end -}}
+			{{- if $opens }}<button type="button" class="cover" data-gallery="{{ $items | jsonify }}" aria-label="Открыть все фото концерта ({{ $n }})">{{ else }}<span class="cover">{{ end -}}
 			<img src="{{ . }}" width="{{ $coverW }}" height="{{ $coverH }}" alt="{{ $alt }}" loading="lazy">
 			{{- if gt $n 1 }}<span class="photo-count" aria-hidden="true">⧉ {{ $n }}</span>{{ end -}}
 			{{- if $opens }}</button>{{ else }}</span>{{ end -}}
@@ -375,8 +375,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	<button type="button" class="g-close" aria-label="Закрыть">×</button>
 </dialog>
 <script>
-// Галерея концерта: обложка-кнопка с data-gallery (JSON: src, w, h, cap, credit) открывает снимки поверх страницы.
-// Стрелки, клавиши ← →, свайп; закрытие — Escape (штатно у <dialog>), крестик, щелчок мимо снимка.
+// Галерея концерта: обложка-кнопка с data-gallery (JSON: src, w, h, cap, credit) открывает фотографии поверх страницы.
+// Стрелки, клавиши ← →, свайп; закрытие — Escape (штатно у <dialog>), крестик, щелчок мимо фотографии.
 (() => {
 	const dlg = document.getElementById("cgallery");
 	if (!dlg || !dlg.showModal) return;
@@ -394,7 +394,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		img.alt = it.cap || alt;
 		cap.textContent = [it.cap, it.credit].filter(Boolean).join(" · ");
 		counter.textContent = `${pos + 1} / ${items.length}`;
-		// соседние снимки — заранее, чтобы листание не ждало загрузки
+		// соседние фотографии — заранее, чтобы листание не ждало загрузки
 		[pos + 1, pos - 1].forEach(j => { const n = items[(j + items.length) % items.length]; if (n) new Image().src = n.src; });
 	}
 
@@ -413,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	dlg.querySelector(".g-prev").addEventListener("click", () => show(pos - 1));
 	dlg.querySelector(".g-next").addEventListener("click", () => show(pos + 1));
 	dlg.querySelector(".g-close").addEventListener("click", () => dlg.close());
-	// щелчок мимо снимка и кнопок (по фону окна) закрывает
+	// щелчок мимо фотографии и кнопок (по фону окна) закрывает
 	dlg.addEventListener("click", e => { if (e.target === dlg || e.target.tagName === "FIGURE") dlg.close(); });
 	dlg.addEventListener("keydown", e => {
 		if (items.length < 2) return;

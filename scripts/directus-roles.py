@@ -60,7 +60,7 @@ AREAS = {
         "perfs_performers_1", "sets", "sets_entries", "disk_formats", "books",
         "book_sets", "books_entries"],
         ["performers", "performers_members", "directus_files"]),
-    # каталог концертов: события, их программы и снимки (без сет-листов дисков и книг)
+    # каталог концертов: события, их программы и фотографии (без сет-листов дисков и книг)
     "Концерты": ("mic", [
         "events", "events_files", "events_performers_3", "perfs",
         "perfs_performers_1"],
