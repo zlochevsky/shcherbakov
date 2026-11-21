@@ -89,8 +89,19 @@ jobs:
       - name: Update photo cache
         run: python3 scripts/photos-cache.py
 
+      # Обычно сборка идёт секунды. Hugo шлёт все запросы к Directus по одному соединению HTTP/2; если оно зависает
+      # в сети (2026-11-20: 16 минут тишины в журнале nginx, сборка висела 22 минуты), ждут все запросы сразу.
+      # Поэтому каждая попытка ограничена двумя минутами, а после неудачи — пауза и новая попытка с новым соединением;
+      # ответы, полученные в прошлой попытке, Hugo берёт из своего кэша (10 минут)
       - name: Build
-        run: hugo -d public --cleanDestinationDir
+        timeout-minutes: 9
+        run: |
+          for i in 1 2 3; do
+            timeout 120 hugo -d public --cleanDestinationDir && exit 0
+            echo "::warning::hugo, attempt $i of 3 failed"
+            [ "$i" -lt 3 ] && sleep 60
+          done
+          exit 1
 
       # Граница «витрина / фан-клуб»: только предупреждения (аннотации), деплой
       # не блокирует. Чтобы сделать блокирующей — добавить --strict и убрать

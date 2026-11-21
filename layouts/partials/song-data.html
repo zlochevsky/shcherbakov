@@ -14,12 +14,12 @@
 
 {{- $albumsData := slice -}}
 {{- with try (resources.GetRemote $albumsUrl) -}}
-	{{- with .Err }}{{ errorf "Unable to get remote resource %q" $albumsUrl }}
+	{{- with .Err }}{{ errorf "Unable to get remote resource %q: %s" $albumsUrl . }}
 	{{- else with .Value }}{{ with try (. | transform.Unmarshal) }}{{ with .Err }}{{ errorf "%s" . }}{{ else with .Value }}{{ $albumsData = .data }}{{ end }}{{ end }}{{ end -}}
 {{- end -}}
 {{- $booksData := slice -}}
 {{- with try (resources.GetRemote $booksUrl) -}}
-	{{- with .Err }}{{ errorf "Unable to get remote resource %q" $booksUrl }}
+	{{- with .Err }}{{ errorf "Unable to get remote resource %q: %s" $booksUrl . }}
 	{{- else with .Value }}{{ with try (. | transform.Unmarshal) }}{{ with .Err }}{{ errorf "%s" . }}{{ else with .Value }}{{ $booksData = .data }}{{ end }}{{ end }}{{ end -}}
 {{- end -}}
 

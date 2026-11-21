@@ -12,12 +12,12 @@
 
 {{- $setsData := slice -}}
 {{- with try (resources.GetRemote $setsUrl) -}}
-	{{- with .Err }}{{ errorf "Unable to get remote resource %q" $setsUrl }}
+	{{- with .Err }}{{ errorf "Unable to get remote resource %q: %s" $setsUrl . }}
 	{{- else with .Value }}{{ with try (. | transform.Unmarshal) }}{{ with .Err }}{{ errorf "%s" . }}{{ else with .Value }}{{ $setsData = .data }}{{ end }}{{ end }}{{ end -}}
 {{- end -}}
 {{- $entriesData := slice -}}
 {{- with try (resources.GetRemote $entriesUrl) -}}
-	{{- with .Err }}{{ errorf "Unable to get remote resource %q" $entriesUrl }}
+	{{- with .Err }}{{ errorf "Unable to get remote resource %q: %s" $entriesUrl . }}
 	{{- else with .Value }}{{ with try (. | transform.Unmarshal) }}{{ with .Err }}{{ errorf "%s" . }}{{ else with .Value }}{{ $entriesData = .data }}{{ end }}{{ end }}{{ end -}}
 {{- end -}}
 
