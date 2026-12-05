@@ -4,7 +4,9 @@
        - praises, club, images, texts, translations — самая свежая «Дата» среди страниц раздела (папки ниже,
          рекурсивно, только страницы своего шаблона: оглавления, переадресации и «Словарь» не считаются);
        - announces — самая поздняя дата публикации среди действующих объявлений Directus (тех же, что на сайте);
-         действующих нет — даты нет. */ -}}
+         действующих нет — даты нет;
+       - log — дата самой свежей опубликованной записи лога в Directus (log_entries, те же, что на странице «Лог»);
+         записей нет — lastmod страницы. */ -}}
 {{- $p := . -}}
 {{- $d := "" -}}
 {{- $from := $p.Params.menuDateFrom | default "" -}}
@@ -29,6 +31,12 @@
 			{{- if or (not $d) ($t.After $d) }}{{ $d = $t }}{{ end -}}
 		{{- end -}}
 	{{- end -}}
+{{- else if eq $from "log" -}}
+	{{- /* записи отсортированы по убыванию даты (sort=-date), первая — самая свежая */ -}}
+	{{- range first 1 ((partial "directus-log.html").data | default slice) -}}
+		{{- with .date }}{{ $d = time.AsTime . }}{{ end -}}
+	{{- end -}}
+	{{- if and (not $d) (not $p.Lastmod.IsZero) }}{{ $d = $p.Lastmod }}{{ end -}}
 {{- else if not $p.Lastmod.IsZero -}}
 	{{- $d = $p.Lastmod -}}
 {{- end -}}
