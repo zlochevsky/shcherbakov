@@ -33,7 +33,7 @@
 
 ## Инфраструктура
 
-В качестве базы данных для Directus используется [PostgreSQL](https://www.postgresql.org/) (с 2026-08-19, первоначально был SQLite). Directus работает в контейнере на `db.sch.com.ru`.
+В качестве базы данных для Directus используется [PostgreSQL](https://www.postgresql.org/) (с 2026-08-19, первоначально был SQLite). Directus работает в контейнере на `db.sch.com.ru`. С 2026-12-05 — Directus 12 (образ `directus/directus:12`) и PostgreSQL 18 (`postgres:18`), каждый в своём контейнере; `docker-compose.yml` и `.env` с секретами — в `/var/www/db.sch.com.ru/directus/` на сервере. Лицензия — бесплатный Open Innovation Grant: ключ в `.env` (`LICENSE_KEY`), копия — в `pass` владельца. Исправления в пределах веток: `docker compose pull && docker compose up -d` в этом каталоге. Ночной бэкап (`/usr/local/sbin/backup-shchperf-db.sh`, 03:45 UTC): зашифрованный дамп базы и зеркало `uploads` в Google Drive.
 
 ## Доступ к данным
 
@@ -816,7 +816,7 @@ erDiagram
 ## Файлы и пресеты (Settings → Settings → Files & Storage)
 
 С 2026-11-12 фото концертов загружаются в файловое хранилище Directus (правила загрузки, подписи, обложка — `CONTRIBUTING.ru.md`;
-открытые вопросы — `docs/photos-plan.md`). Файлы лежат на диске сервера (штатное локальное хранилище, `/var/www/sch.com.ru/perf/uploads`); они входят в ночную резервную копию всего сервера (restic), дамп базы их не содержит. `FILES_MAX_UPLOAD_SIZE: "5mb"` — в `environment:` сервиса directus в `docker-compose.yml` (сам `.env` в контейнер не передаётся, только через подстановку `${…}`): полноразмерный скан не загрузится. 291 фото, перенесённое раньше со старой страницы концертов в `static/photos/`, 2026-11-14 переехал сюда же (по одному на событие, имя для скачивания `<id события>_01.jpg`, название пустое); папки `static/photos` больше нет. Размеры для сайта делает Directus по пресетам; **Allowed Transformations** — «Limit
+открытые вопросы — `docs/photos-plan.md`). Файлы лежат на диске сервера (штатное локальное хранилище, `/var/www/db.sch.com.ru/directus/uploads`); дамп базы их не содержит, ночной бэкап копирует их отдельно. `FILES_MAX_UPLOAD_SIZE: "5mb"` — в `environment:` сервиса directus в `docker-compose.yml` (сам `.env` в контейнер не передаётся, только через подстановку `${…}`): полноразмерный скан не загрузится. 291 фото, перенесённое раньше со старой страницы концертов в `static/photos/`, 2026-11-14 переехал сюда же (по одному на событие, имя для скачивания `<id события>_01.jpg`, название пустое); папки `static/photos` больше нет. Размеры для сайта делает Directus по пресетам; **Allowed Transformations** — «Limit
 transformations to presets below», т. е. `/assets/<id>` отдаёт только оригинал или пресет (`?key=…`):
 
 | Пресет | Fit | Размер | Качество | Формат | Для чего |
@@ -853,10 +853,10 @@ Hugo берёт копии при сборке (сайт от Directus при п
 - **Validate link has one owner** (`links`, `items.create`+`items.update`, с 2026-10-03): ссылка должна принадлежать ровно одному объекту (`releases_id`, `recordings_id`, `performers_id` или `translators_id`), иначе сохранение отклоняется с сообщением «Ссылка должна принадлежать ровно одному объекту: изданию, записи, исполнителю или переводчику. Добавляйте ссылки из формы этого объекта (список „Ссылки“).». При правке берёт сохранённые значения (Read Data по `$trigger.keys`) и накладывает на них payload. Та же проверка есть в Postgres (`links_one_owner`) — на случай записи мимо Directus (SQL); её ошибка — `new row for relation "links" violates check constraint "links_one_owner"` (проверено 2026-10-03). Если запись идёт через Directus, а Flow выключен или не сработал, Studio, по всей видимости, покажет вместо неё общее «An unexpected error occurred»: Directus переводит в понятный текст не все ошибки Postgres, а нарушение `CHECK` в их число, насколько известно, не входит (не проверялось). Сам Flow на 2026-10-03 в Studio не проверен: создан SQL-запросом, проверка — создать ссылку без владельца и с одним владельцем. Ссылка, убранная из списка «Ссылки» в форме владельца, удаляется (`one_deselect_action = delete`), а не остаётся без владельца.
 - **Rebuild site on Directus save** — **выключен** (`status: inactive`, решение владельца 2026-10-02: частые нерегулярные пересборки нежелательны; оставлен на будущее). Устроен так: Event Hook типа **Action**, `items.create`/`update`/`delete` в `perfs`, `announces`, `events`, `works`, `sets`, `sets_entries`, `variants`): операция Webhook/Request — `POST https://api.github.com/repos/zlochevsky/shcherbakov/actions/workflows/static.yml/dispatches` с `{"ref": "master"}`; токен GitHub — `{{$env.GITHUB_REPO_TOKEN}}` (см. ниже «Токен GitHub для Flow»), не в самом Flow. Остальные коллекции (`comments`, `works_see_also`, `books`, `books_entries`, `cycles`…) в нём не перечислены.
 
-    Покамест он выключен, правки в Directus попадают на сайт со сборкой по расписанию (дважды в день), при пуше или ручном запуске. Теоретически, для включения нужно в Studio: Settings → Flows → статус Active, а если менять статус прямо в postgres, нужен `docker restart perf-directus-1`.
+    Покамест он выключен, правки в Directus попадают на сайт со сборкой по расписанию (дважды в день), при пуше или ручном запуске. Теоретически, для включения нужно в Studio: Settings → Flows → статус Active, а если менять статус прямо в postgres, нужен `docker restart directus-directus-1`.
 
 - **Create text file for new song or translation** (`works`, `translations`, `items.create`, Action, с 2026-10-07): новая запись сразу получает пустой файл для текста в репозитории сайта, чтобы текст можно было вписать в редакторе `/admin/` (Sveltia CMS), не заводя файл руками. Run Script `filePath` вычисляет путь: песня — `content/texts/<|date|>/<id>.md` (год по модулю, как в шаблонах; без `date` файл не создаётся), перевод — `content/<languages_id>/<id>.md`, только для языков с разделом на сайте (`en`, `de`, `eo`, `he`, `uk`, `fr` — список в скрипте в константе langs; новый язык — добавлять туда, «коллекция»  «Переводы» в `static/admin/config.yml` подхватит папку сама); id — только латиница, цифры, `_`, `-`. Condition `hasPath` пропускает дальше, только если путь есть. Request `createFile` — `PUT https://api.github.com/repos/zlochevsky/shcherbakov/contents/<путь>` с содержимым `{`/`}` на двух строках (`ewp9Cg==` в base64) в `master`; это обычный коммит, он запускает сборку сайта. Существующий файл не перезаписывается: без `sha` GitHub отвечает 422, Flow на этом заканчивается. Чего Flow не делает: не переносит файл, если у песни потом поменяли `date`, и не удаляет его при удалении записи — это вручную. Создан SQL-запросом.
-- **Токен GitHub для Flow**: fine-grained token `directus-shcherbakov` владельца репозитория (только `zlochevsky/shcherbakov`, Contents — Read and write; действует до 2027-10-07; копия — в `pass` владельца, `github.com/shcherbakov-directus-token`). Право Actions — Read and write, нужное Flow пересборки, у него не проверено: перед включением пересборки посмотреть на странице токена и при необходимости добавить (Edit; значение токена при этом не меняется). На bgm он лежит в `/var/www/sch.com.ru/perf/.env` (`GITHUB_REPO_TOKEN=…`, права 600), `docker-compose.yml` подставляет его в переменную `GITHUB_REPO_TOKEN` контейнера, `FLOWS_ENV_ALLOW_LIST` разрешает её Flow. После смены токена — обновить `.env` и выполнить `docker compose up -d directus` (простой `restart` переменные не перечитывает).
+- **Токен GitHub для Flow**: fine-grained token `directus-shcherbakov` владельца репозитория (только `zlochevsky/shcherbakov`, Contents — Read and write; действует до 2027-10-07; копия — в `pass` владельца, `github.com/shcherbakov-directus-token`). Право Actions — Read and write, нужное Flow пересборки, у него не проверено: перед включением пересборки посмотреть на странице токена и при необходимости добавить (Edit; значение токена при этом не меняется). На сервере он лежит в `/var/www/db.sch.com.ru/directus/.env` (`GITHUB_REPO_TOKEN=…`, права 600), `docker-compose.yml` подставляет его в переменную `GITHUB_REPO_TOKEN` контейнера, `FLOWS_ENV_ALLOW_LIST` разрешает её Flow. После смены токена — обновить `.env` и выполнить `docker compose up -d directus` (простой `restart` переменные не перечитывает).
 - **Auto year and dw** (`events`, `items.create`+`items.update`): один Run Script — если `date` заполнена, вычисляет `year` и `dw` (короткие строчные — `вс`,`пн`,`вт`,`ср`,`чт`,`пт`,`сб`) и не трогает их, если `date` не задана (для приблизительно датированных концертов). **Пробел в данных (исправлено)**: у одного события, созданного до включения этого Flow, `year` был `null` несмотря на заполненную `date` (`L2008-04-05`) — вручную исправлено 2026-08-22, проверено, что это был единственный такой случай. `concerts.html` тем не менее группирует по году с фолбэком `.date | time.Format "2006"`, если `.year` вдруг пусто — оставлено как защита на будущее, не полагаться на `.year` как на единственный источник года при выводе.
 - **Auto perf id** (`perfs`, `items.create`): цепочка из трёх операций — Run Script `set_id` (если `id` не введён вручную, собирает `events_id + "_" + works_id`) → Read Data `existing` (все `perfs` этого `events_id`, сортировка `-num`, лимит 1) → Run Script (берёт результат `set_id`, если `num` не введён вручную — ставит `max(existing.num) + 1`). Проверено на пакетном добавлении всего концерта разом (25 песен за одно сохранение события) — номера идут строго по порядку, коллизий нет.
 - **Auto set entry id** (`sets_entries`, `items.create`, filter): Read Data `existing` (запись этого `sets_id` с наибольшим `num`, лимит 1) → Run Script (если `num` не введён — `Number(existing.num) + 1`, если `id` не введён — `<sets_id>_<num>_<perfs_id>`). Проверено пакетным созданием трёх записей: номера подряд, коллизий нет.
@@ -870,7 +870,7 @@ Hugo берёт копии при сборке (сайт от Directus при п
 
 Название песни все три собственных расширения строят по тому же правилу, что сайт (`layouts/partials/work-title.html`): функция `workTitle()` в каждом `src/interface.vue`. Меняется правило или поля `works` — править все четыре места одним коммитом.
 
-Сборка: `npm install && npm run build` в папке расширения (`node_modules`, `dist`, `package-lock.json` в git не входят). Деплой: `dist/index.js` → `/var/www/sch.com.ru/perf/extensions/<имя>/dist/` на сервере, затем `docker compose restart directus` и полная перезагрузка страницы Studio. Каждое расширение объявляет `defineEmits(['input'])`, даже если не вызывает: без этого Vue вешает слушатель `@input` от Directus на корневой элемент, ввод в поле поиска всплывает к нему, и Directus пытается сохранить объект события как значение поля («"isTrusted" is not allowed»).
+Сборка: `npm install && npm run build` в папке расширения (`node_modules`, `dist`, `package-lock.json` в git не входят). Деплой: `dist/index.js` → `/var/www/db.sch.com.ru/directus/extensions/<имя>/dist/` на сервере, затем `docker compose restart directus` и полная перезагрузка страницы Studio. Каждое расширение объявляет `defineEmits(['input'])`, даже если не вызывает: без этого Vue вешает слушатель `@input` от Directus на корневой элемент, ввод в поле поиска всплывает к нему, и Directus пытается сохранить объект события как значение поля («"isTrusted" is not allowed»).
 
 ## Псевдонимы полей для обратной связи, пример
 
@@ -953,30 +953,23 @@ GET /items/events/s1993?fields=songs_performed.id,songs_performed.works_id.sort
 
 Кто и каким путём обновляет сайт (файлы и git, редактор на сайте, Directus) — в [README](../README.ru.md#кто-и-как-обновляет-сайт).
 
-## Обновление до Directus 12.x — не начато
+## Переход на Directus 12 (2026-12-05) — что ещё проверить
 
-Записано 2026-11-14: у нас 11.17.4, последний выпуск — 12.6.1 (2026-11-04). Повод — неработающий редактор изображения
-(см. «Открытые вопросы»), но исправление в заметках к выпускам не обещано, поэтому обновление — отдельная работа,
-с пробой на копии. Несовместимые изменения 12.x, которые касаются нас:
+Перенос с 11.17.4 на 12 вместе с PostgreSQL 16 → 18 (дамп и восстановление). Уже проверено: миграции Directus прошли
+без ошибок, все расширения загружаются; сборка сайта с публичным токеном совпадает со сборкой от 11.17.4 (3404 файла,
+`diff -r` без различий), значит, фильтры прав `PublicRead` работают; пресеты фото отдаются. Осталось:
 
-- **12.2.0** — копии по трансформациям крупнее 3000 точек по умолчанию отклоняются (наши пресеты — 2000 и 648, проходят);
-  WYSIWYG-редактор сменился с TinyMCE на Tiptap; импорт файлов ограничен 50 МБ.
-- **12.3.0** — новая точка входа Docker-образа (сверить `docker-compose.yml`); операции Flow «Update/Delete Items» без цели
-  возвращают `null`, с `key` и `query` одновременно — ошибка (проверить Flows «Auto event id», «Auto year and dw», проверку
-  анонсов); предел размера копии по умолчанию — 6000 точек.
-- **12.4.0** — правка и удаление по запросу требуют права на чтение: проверить архиватор анонсов (`AnnouncesArchiver`)
-  в GitHub Actions.
-- **12.5.0** — проверка 2FA политик учитывает списки IP; убрана `CACHE_SCHEMA_MAX_ITERATIONS`.
-- **12.6.0** — минимум Node.js 26 (в образе), телеметрия — на `telemetry.directus.com`.
+- **Flows** «Auto event id», «Auto year and dw», проверка анонсов: в 12.3 операции «Update/Delete Items» без цели
+  возвращают `null`, с `key` и `query` одновременно — ошибка.
+- **Архиватор анонсов** (`AnnouncesArchiver`) в GitHub Actions: с 12.4 правка по запросу требует права на чтение.
+- **Формы с расширениями**, собранными под 11: сет-лист события (`setlist-editor`), `perf-picker`, трек-лист
+  альбома (`album-tracklist`), layout `super-table`.
+- **Редактор изображения** в File Library (см. «Открытые вопросы»).
+- `scripts/directus-roles.py` и `scripts/directus-schema.py --fetch` — снимок схемы обновить (в 12 добавились системные поля).
 
-Порядок:
-
-1. Копия на сервере: свежий дамп базы и копия `uploads`, отдельный контейнер `directus/directus:12.x` на другом порту.
-2. На копии проверить: вход; формы событий и сет-листов (расширения `setlist-editor`, `perf-picker`, `album-tracklist`,
-   `super-table` собраны под 11); Flows; сборку сайта с адресом и токеном копии (`hugo --ignoreCache`, сравнить
-   с текущей сборкой); архиватор анонсов; пресеты фото; редактор изображения; `scripts/directus-roles.py`
-   и `scripts/directus-schema.py --fetch`.
-3. Если всё в порядке — дамп и обновление рабочего контейнера; откат — прежний тег образа и восстановление дампа.
+Особенности 12, учтённые в `docker-compose.yml`: `IP_TRUST_PROXY: "true"` (Directus стоит за nginx), `LICENSE_KEY`.
+`/server/health` без входа отвечает 404 — для проверки доступности есть `/server/ping`. Телеметрию по условиям гранта
+отключать нельзя.
 
 ## Открытые вопросы / тупики (не исследовать заново без новых вводных)
 
