@@ -10,6 +10,7 @@
         "bgColor": "#E0FFFF"
     },
     "description": "Материалы поклонников Михаила Щербакова: эссе, стихи, переводы, пародии, кроссворды, картинки, социология и мемориальные страницы.",
+    "lastmod": "2026-12-05",
     "layout": "praises-article",
     "type": "miscellaneous"
 }
@@ -134,10 +135,11 @@
 
 <h2 id="creative">Иное творчество фанатов</h2>
 <ul>
-<li><img src="../Images/new.gif" alt="new"> <a href="../covers.html">Чужая музыка и не только в исполнении Михаила Щербакова</a> (подготовлено А. Тугаревым) (01.04.24).</li>
-<li><img src="../Images/new.gif" alt="new"> <a href="https://m-sch.livejournal.com/682075.html">Забыл, зачем купюры (тема денег в творчестве Михаила Щербакова)</a> (07.08.22).</li>
-<li><img src="../Images/new.gif" alt="new"> <a href="https://m-sch.livejournal.com/674289.html">Все ли дни недели упомянуты автором?</a> (14.08.21).</li>
-<li><img src="../Images/new.gif" alt="new"> <a href="https://m-sch.livejournal.com/664605.html">Много ли у МЩ запахов в песнях?</a> (05.01.21).</li>
+<li><img src="../Images/new.gif" alt="new"> <a href="https://makarina.pro/games/takethesnake/">Take the Snake</a> — компьютерная игра по вселенной Щербакова от Любы Макариной (aka <a href="https://glazastik.livejournal.com/">glazastik</a>). Взято <a href="https://www.facebook.com/liubovmakarina/posts/pfbid029FtpzjeL3mZTw914eCpR5rAhEXc3u87UG5GGCYai4aYKCjz3Zvczxt5aC5L6D1V7l">отсюда</a> с большим опозданием (05.12.26).</li>
+<li><a href="../covers.html">Чужая музыка и не только в исполнении Михаила Щербакова</a> (подготовлено А. Тугаревым) (01.04.24).</li>
+<li><a href="https://m-sch.livejournal.com/682075.html">Забыл, зачем купюры (тема денег в творчестве Михаила Щербакова)</a> (07.08.22).</li>
+<li><a href="https://m-sch.livejournal.com/674289.html">Все ли дни недели упомянуты автором?</a> (14.08.21).</li>
+<li><a href="https://m-sch.livejournal.com/664605.html">Много ли у МЩ запахов в песнях?</a> (05.01.21).</li>
 <li><a href="https://24smi.org/celebrity/66518-mikhail-shcherbakov.html">н е ч т о</a>&nbsp;&nbsp;с сайта 24СМИ (ссылка от <a href="https://curruculum.livejournal.com/">curruculum</a>, обсуждение <a href="https://m-sch.livejournal.com/664001.html">здесь</a>, цитата: <em>Вот что бывает, когда кибернетический организм освоит песни, трогающие сердца мужчин и дам</em>)  (29.12.20).</li>
 <li><a href="https://m-sch.livejournal.com/662727.html">Шахматы у МЩ</a> (02.12.20).</li>
 <li><a href="https://m-sch.livejournal.com/625376.html">Топонимика Щербакова</a>&nbsp;&mdash; капитальное исследование, карта прилагается (22.07.18).</li>
