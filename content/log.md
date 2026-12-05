@@ -12,6 +12,9 @@
     "type": "miscellaneous"
 }
 
+## 2026
+
+К октябрю 2026-го шатко или валко сайт был перевёрстан для более современных устройств, переосмыслен как проект сообщества (небольшого), переведён на платформу <a href="https://gohugo.io/">hugo</a> + <a href="https://directus.com/">directus</a>, код выложен на <a href="https://github.com/zlochevsky/shcherbakov">github</a>.
 
 ## 2025
 
