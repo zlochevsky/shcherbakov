@@ -187,7 +187,7 @@ Changes reach the site in two ways: through the Directus database and through th
 - **Content editor** — editing in all site tables;
 - **seven area editors** («Редактор: События», «…: Фан-клуб, исполнители, критика», «…: Исполнения», «…: Концерты», «…: Тексты и музыкальная часть», «…: Высказывания», «…: Языковые разделы», i.e. Events, Fan club, Performances, Concerts (a narrow Performances: the concert catalogue without discs and books), Texts and music, Statements, Language sections) — read everything, edit only their area's tables. Which tables belong to which area: «Роли и права» in [docs/directus.md](docs/directus.md).
 
-Changes in the database appear on the site with the scheduled build (twice a day), or at once with a manual run of the workflow (the «Run workflow» button on the Actions tab on GitHub). A rebuild on every save in Directus exists but is turned off.
+Changes in the database appear on the site with the scheduled build (twice a day), or at once with a manual run of the workflow (the «Run workflow» button on the Actions tab on GitHub). The exceptions are the log and the announces: saving a log entry (`log_entries`) or an announce (`announces`) starts a build at once (a Directus Flow), so they appear on the site in about a minute.
 
 **The repository** (song texts and translations, pages, articles, templates). Participants with write access edit the files either in the editor on the site (`/admin/`, see "Editing in the browser" below) without git, or in their own clone with git. Each save in the editor is a commit; the build on push publishes the site. A new song or translation is created in Directus; the Flow «Create text file for new song or translation» creates the file for its text (see [docs/directus.md](docs/directus.md)).
 
