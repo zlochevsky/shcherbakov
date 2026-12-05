@@ -4,6 +4,7 @@
     "color": null,
     "date_created": "2026-09-11T16:18:30.331Z",
     "description": "Если id не введён вручную и есть date — подставляет L<YYYY-MM-DD>",
+    "folder": null,
     "icon": "event",
     "id": "1a42f664-5cc5-42f5-b1c3-0d6794ba5aca",
     "name": "Auto event id",
@@ -45,6 +46,7 @@
     "color": null,
     "date_created": "2026-09-13T10:29:34.913Z",
     "description": "Если text пустой и есть привязанное событие — требует, чтобы у события были date и town (иначе не из чего собрать текст анонса для сайта)",
+    "folder": null,
     "icon": "rule",
     "id": "2141ad34-a71b-4c5a-ae04-009f37f1ffc4",
     "name": "Validate empty announce needs full event",
@@ -57,7 +59,7 @@
         "key": "validate",
         "name": "Run Script",
         "options": {
-          "code": "module.exports = async function(data) {\n  const payload = data.$trigger.payload;\n  const hasText = payload.text && String(payload.text).trim().length > 0;\n  if (hasText) return payload;\n  const eventVal = payload.event;\n  if (!eventVal) return payload;\n  let eventDate, eventTown;\n  if (typeof eventVal === 'object') {\n    eventDate = eventVal.date;\n    eventTown = eventVal.town;\n  } else {\n    const found = data.looked_up && data.looked_up[0];\n    eventDate = found && found.date;\n    eventTown = found && found.town;\n  }\n  if (!eventDate || !eventTown) {\n    throw new Error('Нельзя сохранить анонс без текста, если у привязанного события не заполнены дата и город — иначе на сайте не из чего собрать текст анонса.');\n  }\n  return payload;\n};"
+          "code": "module.exports = async function(data) {\n  const payload = data.$trigger.payload;\n  const hasText = payload.text && String(payload.text).trim().length > 0;\n  if (hasText) return payload;\n  const eventVal = payload.event;\n  if (!eventVal) return payload;\n  // Событие из базы (операция looked_up), поверх — поля, изменённые в форме анонса: при правке события\n  // из формы анонса в payload.event приходят только изменённые поля.\n  const found = (data.looked_up && data.looked_up[0]) || {};\n  const edited = typeof eventVal === 'object' ? eventVal : {};\n  const eventDate = 'date' in edited ? edited.date : found.date;\n  const eventTown = 'town' in edited ? edited.town : found.town;\n  if (!eventDate || !eventTown) {\n    throw new Error('Нельзя сохранить анонс без текста, если у привязанного события не заполнены дата и город — иначе на сайте не из чего собрать текст анонса.');\n  }\n  return payload;\n};"
         },
         "position_x": "55",
         "position_y": "1",
@@ -101,7 +103,7 @@
         "key": "eventIdForLookup",
         "name": "Run Script",
         "options": {
-          "code": "module.exports = async function(data) {\n  const eventVal = data.$trigger.payload.event;\n  return typeof eventVal === 'string' ? eventVal : null;\n};"
+          "code": "module.exports = async function(data) {\n  // id привязанного события: строка (событие выбрано) или объект из формы анонса ({id, …изменённые поля})\n  const eventVal = data.$trigger.payload.event;\n  if (typeof eventVal === 'string') return eventVal;\n  if (eventVal && typeof eventVal === 'object' && eventVal.id) return eventVal.id;\n  return null;\n};"
         },
         "position_x": "19",
         "position_y": "1",
@@ -131,6 +133,7 @@
     "color": null,
     "date_created": "2026-10-07T15:53:29.490Z",
     "description": "Новая запись works/translations → пустой файл текста в репозитории сайта (content/texts/<год>/<id>.md, content/<язык>/<id>.md), чтобы текст сразу можно было вписать в /admin/ (Sveltia). Существующий файл не перезаписывается (GitHub отвечает 422).",
+    "folder": null,
     "icon": "note_add",
     "id": "49f3616f-dfdd-4221-9772-62761f68d9ca",
     "name": "Create text file for new song or translation",
@@ -226,6 +229,7 @@
     "color": null,
     "date_created": "2026-10-03T10:20:06.723Z",
     "description": "Ссылка (links) должна принадлежать ровно одному объекту: изданию, записи или исполнителю. Дублирует проверку links_one_owner в Postgres, но с понятным сообщением",
+    "folder": null,
     "icon": "rule",
     "id": "79f4a840-6b3f-4b66-b1c3-284e9ea8fee6",
     "name": "Validate link has one owner",
@@ -315,6 +319,7 @@
     "color": null,
     "date_created": "2026-08-15T10:44:41.000Z",
     "description": null,
+    "folder": null,
     "icon": "bolt",
     "id": "8525f83b-9d75-4bfb-86c1-f888c44f80bb",
     "name": "Rebuild site on Directus save",
@@ -379,6 +384,7 @@
     "color": null,
     "date_created": "2026-08-14T15:54:52.000Z",
     "description": "Заполняет поля year и dw при сохранении события, если в этом событии также задана точная его дата.",
+    "folder": null,
     "icon": "bolt",
     "id": "88e29238-c27e-45b3-93c4-c6172e9a2db3",
     "name": "Auto year and dw",
@@ -421,6 +427,7 @@
     "color": null,
     "date_created": "2026-09-21T15:58:08.662Z",
     "description": "конструирует id записи сета (sets_id_number_perfs_id) и number при создании",
+    "folder": null,
     "icon": "bolt",
     "id": "d94055c3-22b0-4881-8d7d-61be0de51ca5",
     "name": "Auto set entry id",
@@ -497,6 +504,7 @@
     "color": null,
     "date_created": "2026-08-15T07:01:51.000Z",
     "description": "конструирует id исполнения при создании",
+    "folder": null,
     "icon": "bolt",
     "id": "e478834a-c736-436b-8e54-bb246670cd57",
     "name": "Auto perf id",
