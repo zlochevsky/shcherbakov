@@ -29,8 +29,8 @@ output:
 
 # Тело — простой текст: пробелы, отступы и аккорды сохраняются как есть (не Markdown-редактор)
 # Кнопка «открыть на сайте» в редакторе: preview_path — адрес страницы от корня домена, который Sveltia берёт из
-# адреса самой админки (localhost:1313 или zlochevsky.github.io), поэтому с префиксом shcherbakov/ — подпапкой сайта
-# на GitHub Pages (и у hugo server). Переедет сайт в корень домена — префикс убрать. Статьи — по своему url;
+# адреса самой админки (localhost:1313 или sch.com.ru); сайт в корне домена, поэтому без префикса (ведущий «/» у url
+# статей Sveltia убирает сама). Статьи — по своему url;
 # у новой статьи без url кнопки нет.
 collections:
   - name: texts
@@ -45,7 +45,7 @@ collections:
     duplicate: false
     slug: { editable: false }   # имя файла = id записи в Directus: не переименовывать
     summary: "{{dirname}} · {{filename}}"
-    preview_path: "shcherbakov/texts/{{dirname}}/{{filename}}.html"
+    preview_path: "texts/{{dirname}}/{{filename}}.html"
     fields:
       - label: Параметры
         name: params
@@ -77,25 +77,25 @@ collections:
       # главная: тело — HTML-вёрстка блоками (abstract, frontimage, collections) и шорткод {{< lastmod … >}} — править
       # осторожно, незакрытый тег ломает вид главной; подвал (_footer.md, на главной и страницах шаблона baseof) —
       # только текст: заголовка у него нет (обязательное поле «Заголовок» не дало бы сохранить)
-      - { name: home, preview_path: "shcherbakov/index.html", label: Главная страница (_index), file: content/_index.md, fields: &sitepagefields [ { label: Заголовок, name: title, widget: string }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ &seotitle { label: Заголовок для поисковиков, name: seoTitle, widget: string, required: false, hint: "Полный текст вкладки браузера и заголовка в выдаче, как есть. Пусто — заголовок страницы с припиской раздела («— Михаил Щербаков»)" }, &menudate { label: Показывать дату в меню, name: menuDate, widget: boolean, required: false, hint: "Только у страниц, на которые ведёт пункт меню: дата обновления рядом с пунктом" }, &menudatefrom { label: Откуда дата для меню, name: menuDateFrom, widget: select, required: false, hint: "Пусто — поле «Дата» этой страницы", options: [ { label: "Самая свежая рецензия (Praises)", value: praises }, { label: "Самая свежая статья фан-клуба (fans, пародии, Щ-1, Щ-2)", value: club }, { label: "Самая свежая страница картинок", value: images }, { label: "Самый свежий текст песни", value: texts }, { label: "Самый свежий перевод", value: translations }, { label: "Действующие объявления (Directus)", value: announces }, { label: "Самая свежая запись лога (Directus)", value: log } ] } ] }, &seodesc { label: Описание для поисковиков, name: description, widget: text, required: false, hint: "Одна-две фразы, 110–160 знаков: текст под ссылкой в выдаче и в превью ссылок в мессенджерах. Пусто — у статей начало текста, у остальных страниц ничего" }, &datefield { label: Дата, name: lastmod, widget: datetime, time_format: false, required: false, hint: "Дата обновления страницы (не меняется сама при сохранении): по ней — дата в меню и в sitemap. Пусто — даты нет" }, { label: Текст, name: body, widget: markdown, modes: [raw] } ] }
-      - { name: footer, preview_path: "shcherbakov/index.html", label: Подвал главной (_footer), file: content/_footer.md, fields: [ { label: Текст, name: body, widget: markdown, modes: [raw] } ] }
-      - { name: bio, preview_path: "shcherbakov/bio.html", label: Биография (bio), file: content/bio.md, fields: *sitepagefields }
-      - { name: about, preview_path: "shcherbakov/about.html", label: Об этой коллекции (about), file: content/about.md, fields: *sitepagefields }
-      - { name: buy, preview_path: "shcherbakov/buy.html", label: Где купить (buy), file: content/buy.md, fields: *sitepagefields }
-      - { name: "no", preview_path: "shcherbakov/no.html", label: Нужно (no), file: content/no.md, fields: *sitepagefields }
-      - { name: praises-list, preview_path: "shcherbakov/praises.html", label: Отзывы и критика (praises), file: content/praises.md, fields: *sitepagefields }
+      - { name: home, preview_path: "index.html", label: Главная страница (_index), file: content/_index.md, fields: &sitepagefields [ { label: Заголовок, name: title, widget: string }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ &seotitle { label: Заголовок для поисковиков, name: seoTitle, widget: string, required: false, hint: "Полный текст вкладки браузера и заголовка в выдаче, как есть. Пусто — заголовок страницы с припиской раздела («— Михаил Щербаков»)" }, &menudate { label: Показывать дату в меню, name: menuDate, widget: boolean, required: false, hint: "Только у страниц, на которые ведёт пункт меню: дата обновления рядом с пунктом" }, &menudatefrom { label: Откуда дата для меню, name: menuDateFrom, widget: select, required: false, hint: "Пусто — поле «Дата» этой страницы", options: [ { label: "Самая свежая рецензия (Praises)", value: praises }, { label: "Самая свежая статья фан-клуба (fans, пародии, Щ-1, Щ-2)", value: club }, { label: "Самая свежая страница картинок", value: images }, { label: "Самый свежий текст песни", value: texts }, { label: "Самый свежий перевод", value: translations }, { label: "Действующие объявления (Directus)", value: announces }, { label: "Самая свежая запись лога (Directus)", value: log } ] } ] }, &seodesc { label: Описание для поисковиков, name: description, widget: text, required: false, hint: "Одна-две фразы, 110–160 знаков: текст под ссылкой в выдаче и в превью ссылок в мессенджерах. Пусто — у статей начало текста, у остальных страниц ничего" }, &datefield { label: Дата, name: lastmod, widget: datetime, time_format: false, required: false, hint: "Дата обновления страницы (не меняется сама при сохранении): по ней — дата в меню и в sitemap. Пусто — даты нет" }, { label: Текст, name: body, widget: markdown, modes: [raw] } ] }
+      - { name: footer, preview_path: "index.html", label: Подвал главной (_footer), file: content/_footer.md, fields: [ { label: Текст, name: body, widget: markdown, modes: [raw] } ] }
+      - { name: bio, preview_path: "bio.html", label: Биография (bio), file: content/bio.md, fields: *sitepagefields }
+      - { name: about, preview_path: "about.html", label: Об этой коллекции (about), file: content/about.md, fields: *sitepagefields }
+      - { name: buy, preview_path: "buy.html", label: Где купить (buy), file: content/buy.md, fields: *sitepagefields }
+      - { name: "no", preview_path: "no.html", label: Нужно (no), file: content/no.md, fields: *sitepagefields }
+      - { name: praises-list, preview_path: "praises.html", label: Отзывы и критика (praises), file: content/praises.md, fields: *sitepagefields }
       # страницы, содержимое которых целиком строит шаблон (из Directus, у поиска — Pagefind): тело файла на сайт не
       # выводится, поэтому поля «Текст» у них нет — только заголовок, поля для поисковиков, дата и флажки меню
-      - { name: catalogue, preview_path: "shcherbakov/catalogue.html", label: Каталог песен (catalogue), file: content/catalogue.md, fields: &templatepagefields [ { label: Заголовок, name: title, widget: string, hint: "Список на этой странице (песни, переводы, концерты) строится сам из базы Directus при каждой сборке сайта — добавлять и править записи нужно там. Своего текста у страницы нет: здесь — только заголовок, поля для поисковиков и дата" }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ *seotitle, *menudate, *menudatefrom ] }, *seodesc, *datefield ] }
-      - { name: translations, preview_path: "shcherbakov/translations.html", label: Каталог переводов (translations), file: content/translations.md, fields: *templatepagefields }
-      - { name: concerts, preview_path: "shcherbakov/concerts.html", label: Концерты (concerts), file: content/concerts.md, fields: *templatepagefields }
-      - { name: search, preview_path: "shcherbakov/search.html", label: Поиск, file: content/search.md, fields: [ { label: Заголовок, name: title, widget: string, hint: "Поле ввода, флажки области поиска и результаты выводит шаблон; ищет он по индексу всего сайта, который строится заново при каждой сборке, — отдельно добавлять в поиск ничего не нужно. Своего текста у страницы нет: здесь — только заголовок, поля для поисковиков и дата" }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ *seotitle, *menudate, *menudatefrom ] }, *seodesc, *datefield ] }
+      - { name: catalogue, preview_path: "catalogue.html", label: Каталог песен (catalogue), file: content/catalogue.md, fields: &templatepagefields [ { label: Заголовок, name: title, widget: string, hint: "Список на этой странице (песни, переводы, концерты) строится сам из базы Directus при каждой сборке сайта — добавлять и править записи нужно там. Своего текста у страницы нет: здесь — только заголовок, поля для поисковиков и дата" }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ *seotitle, *menudate, *menudatefrom ] }, *seodesc, *datefield ] }
+      - { name: translations, preview_path: "translations.html", label: Каталог переводов (translations), file: content/translations.md, fields: *templatepagefields }
+      - { name: concerts, preview_path: "concerts.html", label: Концерты (concerts), file: content/concerts.md, fields: *templatepagefields }
+      - { name: search, preview_path: "search.html", label: Поиск, file: content/search.md, fields: [ { label: Заголовок, name: title, widget: string, hint: "Поле ввода, флажки области поиска и результаты выводит шаблон; ищет он по индексу всего сайта, который строится заново при каждой сборке, — отдельно добавлять в поиск ничего не нужно. Своего текста у страницы нет: здесь — только заголовок, поля для поисковиков и дата" }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ *seotitle, *menudate, *menudatefrom ] }, *seodesc, *datefield ] }
       # «Другие публикации» сами не выводятся: их текст вставляется в страницу «Книги»
-      - { name: other-publications, preview_path: "shcherbakov/Books/index.html", label: Книги — другие публикации (Books/other-publications), file: content/Books/other-publications.md, fields: *sitepagefields }
+      - { name: other-publications, preview_path: "Books/index.html", label: Книги — другие публикации (Books/other-publications), file: content/Books/other-publications.md, fields: *sitepagefields }
       # страница со ссылками на таблицы Directus (блок «Таблицы Directus» в левой панели берёт список отсюда — скрипт в index.html):
       # группа с заголовком выводится списком а), б), в)…, без заголовка — таблицы одной строкой через «и»
       - name: admin-directus
-        preview_path: "shcherbakov/admin/directus.html"
+        preview_path: "admin/directus.html"
         label: Таблицы Directus (ссылки для редакторов)
         file: content/admin-directus.md
         fields:
@@ -136,7 +136,7 @@ collections:
     slug: { editable: [create] }
     filter: { field: url, pattern: '^/(?!(kniga_pamyati|sociology|translations)\.html$)[A-Za-z0-9_-]+\.html$' }
     summary: "{{title}} · {{filename}}"
-    preview_path: "shcherbakov{{fields.url}}"
+    preview_path: "{{fields.url}}"
     fields:
       - { label: Заголовок, name: title, widget: string }
       - { label: Адрес, name: url, widget: string, pattern: ['^/[A-Za-z0-9_-]+\.html$', 'Адрес вида /imya.html, латиницей'] }
@@ -225,7 +225,7 @@ collections:
     slug: { editable: [create] }   # имя файла вводится только при создании; адрес статьи — её url
     filter: { field: layout, value: praises-article }
     summary: "{{title}} · {{filename}}"
-    preview_path: "shcherbakov{{fields.url}}"
+    preview_path: "{{fields.url}}"
     fields:
       - { label: Заголовок, name: title, widget: string }
       - label: Параметры
@@ -266,7 +266,7 @@ collections:
     slug: { editable: [create] }   # имя файла вводится только при создании
     filter: { field: url, pattern: '^/(fans|Parodies|FOM|SCH2)/|^/(sociology|kniga_pamyati)\.html$' }
     summary: "{{title}} · {{filename}}"
-    preview_path: "shcherbakov{{fields.url}}"
+    preview_path: "{{fields.url}}"
     fields:
       - { label: Заголовок, name: title, widget: string }
       - { label: Адрес, name: url, widget: string, pattern: ['^/(fans|Parodies|FOM|SCH2)/[A-Za-z0-9_.-]+\.html$|^/(sociology|kniga_pamyati)\.html$', 'Адрес вида /fans/imya.html — раздел тот же, что у папки, имя латиницей'], hint: "Раздел — тот же, что у папки: /fans/…, /Parodies/…, /FOM/…, /SCH2/…; имя латиницей, с .html" }
@@ -305,7 +305,7 @@ collections:
     slug: { editable: [create] }
     filter: { field: url, pattern: '^/(Disks|Tapes|Books|Cycles|Archive)/' }
     summary: "{{title}} · {{filename}}"
-    preview_path: "shcherbakov{{fields.url}}"
+    preview_path: "{{fields.url}}"
     fields:
       - { label: Заголовок, name: title, widget: string }
       - { label: Адрес, name: url, widget: string, pattern: ['^/(Disks|Tapes|Books|Cycles|Archive)/[A-Za-z0-9_.-]+\.html$', 'Адрес вида /Disks/imya.html — раздел тот же, что у папки'], hint: "Раздел — тот же, что у папки: /Disks/…, /Tapes/…, /Books/…, /Cycles/…, /Archive/…; имя — обычно id записи в Directus" }
@@ -340,7 +340,7 @@ collections:
 
   # Страницы картинок (шаблон images-page): тело — HTML; картинки лежат в static/Images, на страницах на них ссылаются
   # просто по имени файла ("afish1.jpg"). Кнопка вставки картинки пишет адрес от корня домена
-  # (/Images/…), который на github.io (сайт в подпапке /shcherbakov/) не открывается — вписывать имя файла вручную.
+  # (/Images/…); с переезда сайта в корень sch.com.ru он открывается, но на страницах принято просто имя — вписывать вручную.
   # Переадресации со старых адресов (content/Images/redirects) в коллекцию не входят: вложенные папки не читаются,
   # и у них другой шаблон. Создание и удаление — как у статей.
   - name: images
@@ -355,7 +355,7 @@ collections:
     slug: { editable: [create] }   # имя файла вводится только при создании; адрес страницы — её url
     filter: { field: layout, value: images-page }
     summary: "{{title}} · {{filename}}"
-    preview_path: "shcherbakov{{fields.url}}"
+    preview_path: "{{fields.url}}"
     fields:
       - { label: Заголовок, name: title, widget: string }
       - label: Параметры
@@ -385,19 +385,19 @@ collections:
     label: Страницы языков
     format: json-frontmatter
     files:
-      - { name: en-index, preview_path: "shcherbakov/en/index.html", label: English — главная, file: content/en/en-index.md, fields: &pagefields [ { label: Заголовок, name: title, widget: string }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ *seotitle ] }, *seodesc, { label: Текст (HTML), name: body, widget: markdown, modes: [raw] } ] }
-      - { name: en-translations, preview_path: "shcherbakov/en/translations.html", label: English — список переводов, file: content/en/en-translations.md, fields: *pagefields }
-      - { name: de-index, preview_path: "shcherbakov/de/index.html", label: Deutsch — главная, file: content/de/de-index.md, fields: *pagefields }
-      - { name: de-translations, preview_path: "shcherbakov/de/translations.html", label: Deutsch — список переводов, file: content/de/de-translations.md, fields: *pagefields }
-      - { name: uk-index, preview_path: "shcherbakov/uk/index.html", label: Українська — главная, file: content/uk/uk-index.md, fields: *pagefields }
-      - { name: uk-translations, preview_path: "shcherbakov/uk/translations.html", label: Українська — список переводов, file: content/uk/uk-translations.md, fields: *pagefields }
-      - { name: fr-index, preview_path: "shcherbakov/fr/index.html", label: Français — главная, file: content/fr/fr-index.md, fields: *pagefields }
-      - { name: fr-translations, preview_path: "shcherbakov/fr/translations.html", label: Français — список переводов, file: content/fr/fr-translations.md, fields: *pagefields }
-      - { name: fr-ostromoukhov, preview_path: "shcherbakov/fr/ostromoukhov-2000.html", label: Français — мемуар Б. Остромуховой, file: content/fr/ostromoukhov-2000.md, fields: *pagefields }
-      - { name: eo-index, preview_path: "shcherbakov/eo/index.html", label: Esperanto — главная, file: content/eo/eo-index.md, fields: *pagefields }
-      - { name: eo-translations, preview_path: "shcherbakov/eo/translations.html", label: Esperanto — список переводов, file: content/eo/eo-translations.md, fields: *pagefields }
-      - { name: he-index, preview_path: "shcherbakov/he/index.html", label: עברית — главная, file: content/he/he-index.md, fields: *pagefields }
-      - { name: he-translations, preview_path: "shcherbakov/he/translations.html", label: עברית — список переводов, file: content/he/he-translations.md, fields: *pagefields }
+      - { name: en-index, preview_path: "en/index.html", label: English — главная, file: content/en/en-index.md, fields: &pagefields [ { label: Заголовок, name: title, widget: string }, { label: Параметры, name: params, widget: object, collapsed: true, fields: [ *seotitle ] }, *seodesc, { label: Текст (HTML), name: body, widget: markdown, modes: [raw] } ] }
+      - { name: en-translations, preview_path: "en/translations.html", label: English — список переводов, file: content/en/en-translations.md, fields: *pagefields }
+      - { name: de-index, preview_path: "de/index.html", label: Deutsch — главная, file: content/de/de-index.md, fields: *pagefields }
+      - { name: de-translations, preview_path: "de/translations.html", label: Deutsch — список переводов, file: content/de/de-translations.md, fields: *pagefields }
+      - { name: uk-index, preview_path: "uk/index.html", label: Українська — главная, file: content/uk/uk-index.md, fields: *pagefields }
+      - { name: uk-translations, preview_path: "uk/translations.html", label: Українська — список переводов, file: content/uk/uk-translations.md, fields: *pagefields }
+      - { name: fr-index, preview_path: "fr/index.html", label: Français — главная, file: content/fr/fr-index.md, fields: *pagefields }
+      - { name: fr-translations, preview_path: "fr/translations.html", label: Français — список переводов, file: content/fr/fr-translations.md, fields: *pagefields }
+      - { name: fr-ostromoukhov, preview_path: "fr/ostromoukhov-2000.html", label: Français — мемуар Б. Остромуховой, file: content/fr/ostromoukhov-2000.md, fields: *pagefields }
+      - { name: eo-index, preview_path: "eo/index.html", label: Esperanto — главная, file: content/eo/eo-index.md, fields: *pagefields }
+      - { name: eo-translations, preview_path: "eo/translations.html", label: Esperanto — список переводов, file: content/eo/eo-translations.md, fields: *pagefields }
+      - { name: he-index, preview_path: "he/index.html", label: עברית — главная, file: content/he/he-index.md, fields: *pagefields }
+      - { name: he-translations, preview_path: "he/translations.html", label: עברית — список переводов, file: content/he/he-translations.md, fields: *pagefields }
 
 
   # Переводы: content/<язык>/<id>.md — одна коллекция на все языки, в левой панели — папки языков. Отбор — по пустому
@@ -415,7 +415,7 @@ collections:
     slug: { editable: false }   # имя файла = id записи в Directus: не переименовывать
     filter: { field: layout, value: null }
     summary: "{{filename}}"
-    preview_path: "shcherbakov/{{dirname}}/{{filename}}.html"
+    preview_path: "{{dirname}}/{{filename}}.html"
     fields:
       # только для фильтра (пустое не записывается)
       - { label: layout, name: layout, widget: hidden, required: false }

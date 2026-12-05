@@ -73,7 +73,7 @@ Keeping the database apart from the site is a noticeable compromise. Still, Hugo
 
 Every change stays in the history with its author and date, any change can be undone, and line-by-line comparison of versions lets changes (including those made with AI) be reviewed before they are accepted. Every participant who has cloned the repository has a full copy of the project with all its history, so the project does not depend on a single server or a single person. Texts are kept in plain Markdown files, readable without any special software. Participants with write access do not need to know Git: changes made in the browser editor (see Sveltia below) are saved to the repository as ordinary commits. Others can propose a change right in the GitHub web interface, which turns it into a pull request by itself. Git does not hold the Directus data or the concert photos in its file storage: large images bloat the repository history, and their place is next to the data they belong to. Both are covered by the nightly backup of the Directus server; the repository holds only a snapshot of the database schema.
 
-[GitHub](https://github.com/) was chosen to host the code as the most popular platform for open projects. It automatically rebuilds the project as the site <https://zlochevsky.github.io/shcherbakov/> on the static hosting [GitHub Pages](https://pages.github.com/) after every change to the code, twice a day on schedule, or when run by hand. This will let the built site later become the source mirror for the main address; mirroring to the main address is not done yet, because the project is not mature enough.
+[GitHub](https://github.com/) was chosen to host the code as the most popular platform for open projects. It automatically rebuilds the project as the site <https://sch.com.ru/> on the static hosting [GitHub Pages](https://pages.github.com/) (with the owner's own domain; the old address <https://zlochevsky.github.io/shcherbakov/> redirects there) after every change to the code, twice a day on schedule, or when run by hand.
 
 The small choice of CMS for a project in Git was in fact between [Decap](https://decapcms.org/) and its more actively developed compatible replacement [Sveltia](https://sveltiacms.app/), in favour of the latter. Of course, it is not a full content management system *in the classic sense* (where a web application actively uses a database, runs server code, separates content and form, and so on). In this project the CMS is rather a convenience for editors working with static pages that have metadata in their header: song text pages with chords, static pages of the site sections, the title and SEO fields of the song catalogue and search pages, pages of translations, articles and pictures, and also the site menus.
 
@@ -150,7 +150,7 @@ In the mobile version the menu hides behind the button and is laid out in column
 
 ## Search page
 
-`search.html` searches the Pagefind index (see Building). The scope is two checkboxes, "song texts" (on by default) and "the rest of the site"; the choice is kept in the `searchScope` cookie (path `/shcherbakov/`, one year). With no scope selected the page says so instead of searching.
+`search.html` searches the Pagefind index (see Building). The scope is two checkboxes, "song texts" (on by default) and "the rest of the site"; the choice is kept in the `searchScope` cookie (path `/`, one year). With no scope selected the page says so instead of searching.
 
 ## Two sites in one
 
@@ -202,7 +202,7 @@ Concert photos are kept in Directus file storage: the «Фотографии» f
 ### Signing in
 
 - "Sign In with GitHub" works for anyone with write access to the repository. Sign-in goes through an OAuth proxy, `sveltia-cms-auth` on Cloudflare Workers (`https://sveltia-cms-auth.sergey-897.workers.dev`, the `base_url` in `config.yml`):
-  - the proxy holds the client ID and secret of the GitHub OAuth App in its variables, plus `ALLOWED_DOMAINS` (the site's host and `localhost`); copies of the client ID and secret are in the owner's `pass`, `github.com/shcherbakov-sveltia-cms-auth_clientID` and `github.com/shcherbakov-sveltia-cms-auth_secret`;
+  - the proxy holds the client ID and secret of the GitHub OAuth App in its variables, plus `ALLOWED_DOMAINS` (the site's host `sch.com.ru` and `localhost`); copies of the client ID and secret are in the owner's `pass`, `github.com/shcherbakov-sveltia-cms-auth_clientID` and `github.com/shcherbakov-sveltia-cms-auth_secret`;
   - the OAuth App is registered in the repository owner's GitHub settings, with the callback URL `<proxy>/callback`;
   - the editor asks GitHub for the `public_repo` scope (`auth_scope`), not the default `repo`, which would also reach private repositories.
 - "Sign In Using Access Token" takes a GitHub personal access token that each editor makes in their own GitHub settings; the token stays in their browser:
@@ -217,7 +217,7 @@ The same editor works with a clone of the repository on disk: changes show at on
 
 1. You need a clone of the repository, Hugo and `config/_default/params.json` (see "Building"), and a Chromium browser — Chrome or Edge: the editor opens a folder on disk through the File System Access API, which Firefox and Safari lack (in the Brave browser, also Chromium-based, it is off and has to be enabled in `brave://flags`).
 2. Update the clone (`git pull`) so you do not edit stale files, and run `hugo server` in its root.
-3. Open `http://localhost:1313/shcherbakov/admin/`, click "Work with Local Repository" and pick the clone's root folder (the one holding `.git`); the browser asks for read and write permission.
+3. Open `http://localhost:1313/admin/`, click "Work with Local Repository" and pick the clone's root folder (the one holding `.git`); the browser asks for read and write permission.
 4. Edit as usual. "Save" writes the file straight to disk: no commit and no build on GitHub. `hugo server` rebuilds the page at once, and "view on site" leads to `localhost:1313`.
 5. Check the changes (`git status`, `git diff`), commit and push (`git push`) — the GitHub build publishes them as always.
 
@@ -268,7 +268,7 @@ Other front matter keys are kept as they are, but the editor writes the keys it 
 
 The current development version of the project, published automatically by GitHub Actions (see `.github/workflows/static.yml`), is on GitHub Pages:
 
-- <https://zlochevsky.github.io/shcherbakov/>
+- <https://sch.com.ru/>
 
 About Mikhail Shcherbakov:
 

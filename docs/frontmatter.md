@@ -35,7 +35,7 @@ See the [Hugo front matter docs](https://gohugo.io/content-management/front-matt
 - `params.noindex` (bool) — `noindex, follow` and no canonical (e.g. `search.md`, `Cycles/monologi.md`).
 - `params.author` (`praises-article`) — also used in the generated description; for Praises articles also in the title (up to the first comma).
 
-canonical and `og:url` point to the page itself, or, if `params.canonicalBase` is set in `hugo.json` (empty now; the project moves to `https://sch.com.ru/`, owner 2026-12-05 (lambda.mkshch.com stays as the old site alongside), but it may be set only after the move: canonical must not point to an address that does not serve these pages yet), to the same path on that address — for when a copy of the site is published under another domain.
+canonical and `og:url` point to the page itself, or, if `params.canonicalBase` is set in `hugo.json` (empty: since 2026-12-05 the site itself is at `https://sch.com.ru/` (`baseURL`), and lambda.mkshch.com stays as the old site alongside; set it only in a build published under another address, and only to an address that serves these pages), to the same path on that address — for when a copy of the site is published under another domain.
 
 ## Announces — `content/news.md` only
 
