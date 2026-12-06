@@ -47,7 +47,7 @@
 
         <div class="wrapper" data-pagefind-filter="type:song" data-pagefind-meta="title:{{ $info.title }} - текст, аккорды">
 {{ with $info.newer }}
-<div class="notice"><p>Это более ранняя редакция песни. <a href="{{ . | relURL }}">Перейти к последней авторской редакции</a>.</p></div>
+<div class="notice" data-pagefind-ignore><p>Это более ранняя редакция песни. <a href="{{ . | relURL }}">Перейти к последней авторской редакции</a>.</p></div>
 {{ end }}
 {{- $isPoem := false }}
 {{- $songData := partialCached "song-data.html" "song-data" }}

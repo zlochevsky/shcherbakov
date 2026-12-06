@@ -61,7 +61,7 @@
 {{- range $mp3Rows }}{{ $orderedAlbumRows = $orderedAlbumRows | append . }}{{ end }}
 {{- range $otherRows }}{{ $orderedAlbumRows = $orderedAlbumRows | append . }}{{ end }}
 {{- if or $bookRows $orderedAlbumRows }}
-                    <div id="song-albums">
+                    <div id="song-albums" data-pagefind-ignore>
 {{- range $bookRows }}
                         <p><a href="{{ printf "Books/%s.html" .id | relURL }}"><span class="{{ .id }}"></span></a> <a href="{{ printf "Books/%s.html" .id | relURL }}">{{ .name }}</a>{{ $mark | safeHTML }}. ({{ .rangeYears }}). {{ if $ru }}Стр.{{ else }}{{ $l.page }}{{ end }} {{ .page }}</p>
 {{- end }}
