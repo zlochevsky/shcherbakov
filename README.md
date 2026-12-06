@@ -150,7 +150,7 @@ In the mobile version the menu hides behind the button and is laid out in column
 
 ## Search page
 
-`search.html` searches the Pagefind index (see Building). The scope is two checkboxes, "song texts" (on by default) and "the rest of the site"; the choice is kept in the `searchScope` cookie (path `/`, one year). With no scope selected the page says so instead of searching. On song and translation pages the index takes the text as shown in the "text" view (no chords, no source markup); the source view, the list of books and discs and the "earlier version" notice are left out (`data-pagefind-ignore`).
+`search.html` searches the Pagefind index (see Building). The scope is two checkboxes, "song texts" (on by default) and "the rest of the site"; the choice is kept in the `searchScope` cookie (path `/`, one year). With no scope selected the page says so instead of searching. On song and translation pages the index takes the text as shown in the "text" view (no chords, no source markup); the source view, the list of books and discs, the "earlier version" notice and, on translation pages, the hidden original are left out (`data-pagefind-ignore`).
 
 ## Two sites in one
 
