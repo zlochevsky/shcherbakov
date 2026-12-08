@@ -122,6 +122,10 @@ jobs:
           # своё имя у каждой попытки: при «Re-run failed jobs» артефакт прошлой попытки остаётся в запуске,
           # и с одинаковыми именами deploy-pages падает («Multiple artifacts named "github-pages"»)
           name: github-pages-${{ github.run_attempt }}
+      # пауза перед публикацией: 2026-12-07 deploy-pages через 0,3 с после загрузки не нашёл артефакт
+      # («No artifacts named "github-pages-1" were found») — GitHub не успел его зарегистрировать; смотрим, станет ли таких отказов меньше
+      - name: Wait for the artifact to register
+        run: sleep 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
